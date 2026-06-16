@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Scala Design Studio — Our story, mission, and the expert engineering team behind Chennai's premier staircase studio." />
+  <title>About Us — Scala Design Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪜</text></svg>">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dark-mode.css" />
+  <link id="rtl-stylesheet" rel="stylesheet" href="../assets/css/rtl.css" disabled />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .mission-grid { display:grid; grid-template-columns:1fr; gap:3rem; align-items:center; }
+    @media(min-width:1024px){ .mission-grid { grid-template-columns:1fr 1fr; } }
+    .mission-image { position:relative; border-radius:var(--radius-xl); overflow:hidden; }
+    .mission-image img { width:100%; height:420px; object-fit:cover; }
+    .mission-image-badge {
+      position:absolute; bottom:2rem; right:-1rem;
+      background:linear-gradient(135deg,var(--primary),var(--primary-light));
+      color:#fff; padding:1.25rem 1.75rem; border-radius:var(--radius-lg);
+      box-shadow:var(--shadow-lg); text-align:center;
+    }
+    .mission-image-badge .big { font-family:var(--font-display);font-size:2.5rem;font-weight:550;display:block;line-height:1; }
+    .mission-image-badge small { font-size:.8rem;opacity:.9; }
+    .values-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; }
+    @media(min-width:768px) and (max-width:1200px){
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .value-card {
+      padding:0 0 2rem 0; border-radius:var(--radius-lg); text-align:center;
+      border:1px solid var(--border); background:var(--bg-card);
+      transition:var(--transition-bounce);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .value-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); border-color:var(--primary-light); }
+    .value-card-img-wrapper {
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    .value-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .value-card:hover .value-card-img {
+      transform: scale(1.08);
+    }
+    .value-card-content {
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .value-icon { font-size:2.5rem; display:block; margin-bottom:1rem; }
+    @media (min-width: 768px) and (max-width: 1200px) {
+      .about-team-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      .about-team-grid .team-card:nth-child(4) {
+        grid-column: span 1 !important;
+        justify-self: auto !important;
+        max-width: none !important;
+        width: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <nav class="nav-container">
+    <a href="../index.html" class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px; color:#fff; display:block;">
+          <path d="M4 20h16" />
+          <path d="M4 20v-4h4v-4h4v-4h4v-4h4" />
+        </svg>
+      </div>
+      <span class="brand-name">Scala <span>Design</span></span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="home2.html" class="nav-link">Home 2</a></li>
+      <li><a href="about.html" class="nav-link active">About</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="window.Scala.RTLManager.toggle()" title="Toggle RTL" aria-label="Toggle RTL" style="font-size: 0.78rem; font-weight: 550;">RTL</button>
+      <button class="nav-icon-btn" onclick="window.Scala.ThemeManager.toggle()" title="Toggle Theme" aria-label="Toggle theme"><i class="theme-toggle-icon fas fa-moon"></i></button>
+      <a href="login.html" class="btn btn-primary btn-sm">Enquire</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="mobile-menu" role="dialog" aria-modal="true">
+  <button class="mobile-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  <a href="../index.html" class="nav-link">Home</a>
+  <a href="home2.html" class="nav-link">Home 2</a>
+  <a href="about.html" class="nav-link active">About</a>
+  <a href="services.html" class="nav-link">Services</a>
+  <a href="blog.html" class="nav-link">Blog</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <div class="mobile-menu-actions">
+    <button class="btn btn-ghost" onclick="window.Scala.RTLManager.toggle()" style="font-weight: 550;">RTL</button>
+    <button class="btn btn-ghost" onclick="window.Scala.ThemeManager.toggle()"><i class="theme-toggle-icon fas fa-moon"></i></button>
+    <a href="login.html" class="btn btn-primary">Enquire</a>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>Our Story</h1>
+  <p>From custom steel mono-stringers to natural white oak joinery, explore the dedication and design engineering behind our staircases.</p>
+</div>
+
+<!-- ══ SECTION 1: MISSION & STORY ══ -->
+<section class="section" aria-label="Our mission">
+  <div class="container">
+    <div class="mission-grid">
+      <div class="animate-on-scroll" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+        <span class="section-label">Our Mission</span>
+        <h2 class="section-title">Engineering, Synergy</h2>
+        <p style="margin-bottom:1.5rem;">Founded in 2012 by Kavya Sundaram, Scala Design Studio began as a vision to bring custom-tailored architectural staircases to premium homes and commercial builds. What started as a small fabrication shop has grown into a state-of-the-art 12,000 sq ft engineering and workshop facility, home to master metalworkers, wood carvers, and CAD structural designers.</p>
+        <div class="about-actions" style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+          <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-alt"></i> Request Consultation</a>
+          <a href="services.html" class="btn btn-secondary"><i class="fas fa-images"></i> Explore Portfolios</a>
+        </div>
+      </div>
+      <div class="mission-image animate-on-scroll delay-2">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Timber craftsman handcrafting a stair banister" loading="lazy" />
+        <div class="mission-image-badge">
+          <span class="big">14+</span>
+          <small>Years of Excellence</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 2: STATS + VALUES ══ -->
+<section class="section bg-secondary-section" aria-label="Our values and stats">
+  <div class="container">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">By the Numbers</span>
+      <h2 class="section-title">Engineered to Perform</h2>
+    </div>
+    <div class="stats-grid" style="margin-bottom:5rem;">
+      <div class="stat-card animate-on-scroll delay-1">
+        <span class="stat-number" data-counter data-target="350" data-suffix="+">350+</span>
+        <div class="stat-label">Custom Builds Completed</div>
+        <div class="stat-sublabel">Across residential &amp; retail</div>
+      </div>
+      <div class="stat-card animate-on-scroll delay-2">
+        <span class="stat-number" data-counter data-target="12" data-suffix="">12</span>
+        <div class="stat-label">Master Fabricators</div>
+        <div class="stat-sublabel">Expert wood &amp; metal craft</div>
+      </div>
+      <div class="stat-card animate-on-scroll delay-3">
+        <span class="stat-number" data-counter data-target="3" data-suffix="">3</span>
+        <div class="stat-label">Premium Materials</div>
+        <div class="stat-sublabel">Wood, Steel, Glass specialties</div>
+      </div>
+      <div class="stat-card animate-on-scroll delay-4">
+        <span class="stat-number" data-counter data-target="18" data-suffix="">18</span>
+        <div class="stat-label">Design Awards</div>
+        <div class="stat-sublabel">National architectural honours</div>
+      </div>
+    </div>
+
+    <div class="text-center animate-on-scroll" style="margin-bottom:2.5rem;">
+      <span class="section-label">Our Values</span>
+      <h2 class="section-title">What We Stand For</h2>
+    </div>
+    <div class="values-grid">
+      <!-- Value 1 -->
+      <div class="value-card animate-on-scroll delay-1">
+        <div class="value-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ecc?w=600&q=80" alt="Precision Engineering" class="value-card-img" />
+        </div>
+        <div class="value-card-content">
+          <span class="value-icon">📐</span>
+          <h3>Precision Engineering</h3>
+          <p>Every riser and run is engineered down to the millimeter to meet loading specifications and design aesthetics.</p>
+        </div>
+      </div>
+      <!-- Value 2 -->
+      <div class="value-card animate-on-scroll delay-2">
+        <div class="value-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=600&q=80" alt="Material Synergy" class="value-card-img" />
+        </div>
+        <div class="value-card-content">
+          <span class="value-icon">🪵</span>
+          <h3>Material Synergy</h3>
+          <p>We combine premium hardwoods, structural tempered glass, and custom metalwork into single, cohesive masterpieces.</p>
+        </div>
+      </div>
+      <!-- Value 3 -->
+      <div class="value-card animate-on-scroll delay-3">
+        <div class="value-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Certified Safety" class="value-card-img" />
+        </div>
+        <div class="value-card-content">
+          <span class="value-icon">🛡️</span>
+          <h3>Certified Safety</h3>
+          <p>All installations undergo rigorous structural safety verification to comply with local load and building codes.</p>
+        </div>
+      </div>
+      <!-- Value 4 -->
+      <div class="value-card animate-on-scroll delay-4">
+        <div class="value-card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Tailored Customization" class="value-card-img" />
+        </div>
+        <div class="value-card-content">
+          <span class="value-icon">🏛️</span>
+          <h3>Tailored Customization</h3>
+          <p>No two homes are alike. We design every project from scratch, tailoring layouts and materials to match your vision.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 3: TEAM ══ -->
+<section class="section" aria-label="Our team">
+  <div class="container">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">Designers &amp; Makers</span>
+      <h2 class="section-title">Meet Our Team</h2>
+      <p class="section-desc">Passionate, certified engineering designers and master fabricators dedicated to bringing your staircase concepts to life.</p>
+    </div>
+    <div class="team-grid about-team-grid">
+      <!-- Team 1 -->
+      <div class="team-card animate-on-scroll delay-1">
+        <div class="team-avatar">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" alt="Kavya Sundaram" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <h3 class="team-name">Kavya Sundaram</h3>
+        <div class="team-role">Founder &amp; Chief Design Officer</div>
+        <p class="team-desc">IIT Architectural Engineering. 15+ years of structural steel and architectural timber design.</p>
+      </div>
+      <!-- Team 2 -->
+      <div class="team-card animate-on-scroll delay-2">
+        <div class="team-avatar">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&q=80" alt="Riya Mehta" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <h3 class="team-name">Riya Mehta</h3>
+        <div class="team-role">Head of Glass &amp; Metalwork</div>
+        <p class="team-desc">Specializes in structural tempered glass joinery, high-end welding, and custom brass detailing.</p>
+      </div>
+      <!-- Team 3 -->
+      <div class="team-card animate-on-scroll delay-3">
+        <div class="team-avatar">
+          <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300&q=80" alt="Sneha Krishnan" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <h3 class="team-name">Sneha Krishnan</h3>
+        <div class="team-role">Senior CAD &amp; BIM Engineer</div>
+        <p class="team-desc">Expert in structural 3D modeling, ensuring code compliance and seamless building layout integration.</p>
+      </div>
+      <!-- Team 4 -->
+      <div class="team-card animate-on-scroll delay-4">
+        <div class="team-avatar">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80" alt="Pritha Roy" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <h3 class="team-name">Pritha Roy</h3>
+        <div class="team-role">Senior Timber Craftsman</div>
+        <p class="team-desc">Expert joiner specializing in custom hardwoods, hidden structural joints, and handrail detailing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner"><div class="container">
+  <span class="section-label" style="color:var(--accent)">Start Your Build</span>
+  <h2>Ready to Design Your Centerpiece?</h2>
+  <p>Every staircase is engineered to order. Discuss your layout, material preferences, and budget with a design specialist.</p>
+  <div class="cta-actions">
+    <a href="contact.html" class="btn btn-accent btn-lg"><i class="fas fa-paper-plane"></i> Book Free Consultation</a>
+    <a href="contact.html" class="btn btn-ghost btn-lg"><i class="fas fa-envelope"></i> Ask a Question</a>
+  </div>
+</div></section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="../index.html" class="brand" style="text-decoration: none; margin-bottom: 1.5rem; display: inline-flex;">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px; color:#fff; display:block;">
+            <path d="M4 20h16" />
+            <path d="M4 20v-4h4v-4h4v-4h4v-4h4" />
+          </svg>
+        </div>
+        <span class="brand-name">Scala <span>Design</span></span>
+      </a>
+      <p class="footer-desc">Designing and engineering custom wood, steel, and glass staircases that serve as structural centerpieces in premium properties.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-link" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+    </div>
+    <div><h4 class="footer-heading">Design Studio</h4><ul class="footer-links"><li><a href="../index.html" class="footer-link">Home</a></li><li><a href="about.html" class="footer-link">About Us</a></li><li><a href="services.html" class="footer-link">Our Services</a></li><li><a href="blog.html" class="footer-link">Insights &amp; Blog</a></li><li><a href="contact.html" class="footer-link">Contact Us</a></li></ul></div>
+    <div><h4 class="footer-heading">Portfolios</h4><ul class="footer-links"><li><a href="services.html" class="footer-link">Custom Wood Stairs</a></li><li><a href="services.html" class="footer-link">Architectural Glass</a></li><li><a href="services.html" class="footer-link">Structural Steel</a></li><li><a href="services.html" class="footer-link">Floating Mono-Stringers</a></li><li><a href="services.html" class="footer-link">Helical &amp; Spiral Stairs</a></li></ul></div>
+    <div><h4 class="footer-heading">Contact Info</h4><ul class="footer-links"><li><a href="tel:+919876543210" class="footer-link"><i class="fas fa-phone" style="width:16px;color:var(--accent)"></i> +91 98765 43210</a></li><li><a href="mailto:hello@scaladesign.in" class="footer-link"><i class="fas fa-envelope" style="width:16px;color:var(--accent)"></i> hello@scaladesign.in</a></li><li><a href="#" class="footer-link"><i class="fas fa-map-marker-alt" style="width:16px;color:var(--accent)"></i> Anna Nagar, Chennai</a></li><li><a href="#" class="footer-link"><i class="fas fa-clock" style="width:16px;color:var(--accent)"></i> Mon–Sat: 9AM–6PM</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 Scala Design Studio. All rights reserved.</p><div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div></div>
+</footer>
+<button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

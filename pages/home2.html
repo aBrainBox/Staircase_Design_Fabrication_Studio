@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Scala Design Studio — Alternate landing page featuring staircase fabrication timelines, consultation plans, and engineering team." />
+  <title>Scala Design Studio — Home 2</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪜</text></svg>">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dark-mode.css" />
+  <link id="rtl-stylesheet" rel="stylesheet" href="../assets/css/rtl.css" disabled />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* Home2 specific: split hero */
+    .hero2 {
+      min-height: 80vh;
+      display: grid;
+      grid-template-columns: 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    @media(min-width:1024px){ .hero2 { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:1023px){ .hero2 { margin-bottom: 3.5rem; } }
+    .hero2-content {
+      background: linear-gradient(135deg, var(--secondary) 0%, #242424 100%);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: calc(var(--nav-height) + 3.5rem) 2rem 4.5rem;
+      position: relative; z-index: 1;
+    }
+    .hero2-image {
+      position: relative; min-height: 35vh;
+    }
+    @media(min-width:1024px){ .hero2-image { min-height: 80vh; } }
+    .hero2-image img { width: 100%; height: 100%; object-fit: cover; }
+    .hero2-image::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--secondary) 0%, transparent 30%);
+    }
+    .floating-badge {
+      position: absolute;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 0.75rem;
+      z-index: 2;
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+    @keyframes floatBadge {
+      0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)}
+    }
+    .floating-badge-1 { bottom: 8rem; left: 1rem; }
+    .floating-badge-2 { top: 8rem; right: 1rem; }
+    @media(min-width:1024px){
+      .floating-badge-1 { bottom: 8rem; left: -4rem; }
+      .floating-badge-2 { top: 8rem; right: 2rem; }
+    }
+    .fb-icon { width:44px;height:44px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;flex-shrink:0; }
+    .fb-text .label { font-size:.75rem;color:var(--text-light);letter-spacing:.5px; }
+    .fb-text .value { font-weight:500;font-size:.95rem;color:var(--text-primary); }
+    /* Video section */
+    .video-section { padding: 4rem 1.5rem; }
+    /* Schedule */
+    .schedule-tabs { display:flex;gap:.75rem;margin-bottom:2rem;flex-wrap:wrap;justify-content:center; }
+    .tab-btn { padding:.6rem 1.4rem;border:2px solid var(--border);border-radius:var(--radius-full);font-weight:500;font-size:.9rem;color:var(--text-secondary);transition:var(--transition-bounce); }
+    .tab-btn:hover,.tab-btn.active { background:var(--primary);border-color:var(--primary);color:#fff;transform:translateY(-2px); }
+    .tab-content { display:none; }
+    .tab-content.active { display:block;animation:fadeIn .4s ease; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <nav class="nav-container">
+    <a href="../index.html" class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px; color:#fff; display:block;">
+          <path d="M4 20h16" />
+          <path d="M4 20v-4h4v-4h4v-4h4v-4h4" />
+        </svg>
+      </div>
+      <span class="brand-name">Scala <span>Design</span></span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="home2.html" class="nav-link active">Home 2</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="window.Scala.RTLManager.toggle()" title="Toggle RTL" aria-label="Toggle RTL" style="font-size: 0.78rem; font-weight: 550;">RTL</button>
+      <button class="nav-icon-btn" onclick="window.Scala.ThemeManager.toggle()" title="Toggle Theme" aria-label="Toggle theme"><i class="theme-toggle-icon fas fa-moon"></i></button>
+      <a href="login.html" class="btn btn-primary btn-sm">Enquire</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="mobile-menu" role="dialog" aria-modal="true">
+  <button class="mobile-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+  <a href="../index.html" class="nav-link">Home</a>
+  <a href="home2.html" class="nav-link active">Home 2</a>
+  <a href="about.html" class="nav-link">About</a>
+  <a href="services.html" class="nav-link">Services</a>
+  <a href="blog.html" class="nav-link">Blog</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <div class="mobile-menu-actions">
+    <button class="btn btn-ghost" onclick="window.Scala.RTLManager.toggle()" style="font-weight: 550;">RTL</button>
+    <button class="btn btn-ghost" onclick="window.Scala.ThemeManager.toggle()"><i class="theme-toggle-icon fas fa-moon"></i></button>
+    <a href="login.html" class="btn btn-primary">Enquire</a>
+  </div>
+</div>
+
+<!-- ══ SECTION 1: SPLIT HERO ══ -->
+<!-- ══ SECTION 1: HERO ══ -->
+<section class="hero" aria-label="Hero alternate">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600" alt="Minimalist cantilevered metal staircase" loading="eager" />
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles"></div>
+
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-award"></i>
+        <span>Premium Staircase Engineering</span>
+      </div>
+      <h1 class="hero-title">
+        Where Wood &amp; Metal
+        <span class="accent-text">Become Art</span>
+      </h1>
+      <p class="hero-desc">
+        Unlock the structural potential of your layouts with floating, glass, and steel staircases. Precision engineering and turnkey fabrication.
+      </p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-calendar-alt"></i> Request Free Consultation
+        </a>
+        <a href="#schedule" class="btn btn-ghost btn-lg">
+          <i class="fas fa-route"></i> See Fabrication Timelines
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-number"><span data-counter data-target="350" data-suffix="+">350+</span></span>
+          <span class="hero-stat-label">Custom Builds</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number"><span data-counter data-target="3" data-suffix="">3</span></span>
+          <span class="hero-stat-label">Primary Materials</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number"><span data-counter data-target="12" data-suffix="">12</span></span>
+          <span class="hero-stat-label">Master Fabricators</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 2: MATERIAL SPECIALTIES ══ -->
+<section class="section" aria-label="Apparatus options">
+  <div class="container">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">Custom Specialties</span>
+      <h2 class="section-title">Three Materials, Infinite Designs</h2>
+      <p class="section-desc">Our studio coordinates custom joinery, stainless fittings, and load-tested steel structures to match your design intent.</p>
+    </div>
+    <div class="apparatus-grid">
+      <!-- Wood -->
+      <div class="apparatus-card animate-on-scroll delay-1">
+        <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&q=80" alt="Bespoke Wood Staircase" loading="lazy" />
+        <div class="apparatus-overlay">
+          <span class="apparatus-tag">WOOD</span>
+          <h3>Bespoke Wood Staircases</h3>
+          <p>Hand-detailed rails and floating steps in oak, teak, and walnut, blending natural warmth with modern geometry.</p>
+        </div>
+      </div>
+      <!-- Glass -->
+      <div class="apparatus-card animate-on-scroll delay-2">
+        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600&q=80" alt="Architectural Glass Staircase" loading="lazy" />
+        <div class="apparatus-overlay">
+          <span class="apparatus-tag">GLASS</span>
+          <h3>Architectural Glass</h3>
+          <p>Cantilevered safety glass treads and minimalist glass panels designed to maximize light flow in multi-level entries.</p>
+        </div>
+      </div>
+      <!-- Steel -->
+      <div class="apparatus-card animate-on-scroll delay-3">
+        <img src="https://images.unsplash.com/photo-1506974210756-8e1b8985d348?w=600&q=80" alt="Structural Steel Staircase" loading="lazy" />
+        <div class="apparatus-overlay">
+          <span class="apparatus-tag">STEEL</span>
+          <h3>Custom Steel Staircases</h3>
+          <p>Floating steel mono-stringers, sweep helical geometries, and powder-coated steel risers built for architectural compliance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 3: PROJECT PHASES & TIMELINES ══ -->
+<section class="section bg-secondary-section" id="schedule" aria-label="Class schedule">
+  <div class="container">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">Fabrication Workflow</span>
+      <h2 class="section-title">Timelines &amp; Project Phases</h2>
+      <p class="section-desc">We coordinate steps from initial design checks to final on-site installation, ensuring compliance and visual alignment.</p>
+    </div>
+    <div class="schedule-tabs">
+      <button class="tab-btn active" onclick="showTab('mon',this)">1. Design CAD</button>
+      <button class="tab-btn" onclick="showTab('tue',this)">2. Engineering</button>
+      <button class="tab-btn" onclick="showTab('wed',this)">3. Metal Fab</button>
+      <button class="tab-btn" onclick="showTab('thu',this)">4. Wood Joinery</button>
+      <button class="tab-btn" onclick="showTab('fri',this)">5. Logistics</button>
+      <button class="tab-btn" onclick="showTab('sat',this)">6. Installation</button>
+    </div>
+    <!-- Stage 1 -->
+    <div id="mon" class="tab-content active">
+      <div class="table-responsive">
+        <table class="schedule-table">
+          <thead><tr><th>Step / Phase</th><th>Deliverable / Activity</th><th>Lead Coordinator</th><th>Required Target Spec</th><th>Est. Duration</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>01. Concept Drawing</td><td><span class="class-tag tag-pole">Layout sketches</span></td><td>Kavya S.</td><td>Architectural CAD</td><td>3-4 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Enquire</a></td></tr>
+            <tr><td>02. 3D BIM Model</td><td><span class="class-tag tag-silks">Full structural preview</span></td><td>Sneha K.</td><td>Revit/BIM Ready</td><td>3-5 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Enquire</a></td></tr>
+            <tr><td>03. Material Selection</td><td><span class="class-tag tag-lyra">Timber &amp; metal samples</span></td><td>Riya M.</td><td>Finish Schedules</td><td>2 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Enquire</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Stage 2 -->
+    <div id="tue" class="tab-content">
+      <div class="table-responsive">
+        <table class="schedule-table">
+          <thead><tr><th>Step / Phase</th><th>Deliverable / Activity</th><th>Lead Coordinator</th><th>Required Target Spec</th><th>Est. Duration</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>01. Stress Calculations</td><td><span class="class-tag tag-aerial">Load load / dead load model</span></td><td>Kavya S.</td><td>IS 875 Load Code</td><td>2-3 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td></tr>
+            <tr><td>02. Structural Approval</td><td><span class="class-tag tag-silks">Engineer-signed layouts</span></td><td>Sneha K.</td><td>National Building Code</td><td>2 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Stage 3 -->
+    <div id="wed" class="tab-content">
+      <div class="table-responsive">
+        <table class="schedule-table">
+          <thead><tr><th>Step / Phase</th><th>Deliverable / Activity</th><th>Lead Coordinator</th><th>Required Target Spec</th><th>Est. Duration</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>01. Laser Profiling</td><td><span class="class-tag tag-lyra">CNC cutting of steel stringers</span></td><td>Riya M.</td><td>Structural Steel Plate</td><td>4-5 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td></tr>
+            <tr><td>02. Structural Welding</td><td><span class="class-tag tag-pole">TIG/MIG framing assembly</span></td><td>Riya M.</td><td>Seamless Joint Spec</td><td>5-7 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Stage 4 -->
+    <div id="thu" class="tab-content">
+      <div class="table-responsive">
+        <table class="schedule-table">
+          <thead><tr><th>Step / Phase</th><th>Deliverable / Activity</th><th>Lead Coordinator</th><th>Required Target Spec</th><th>Est. Duration</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>01. Timber Milling</td><td><span class="class-tag tag-aerial">Planing &amp; profiling wood treads</span></td><td>Pritha R.</td><td>Select Hardwoods</td><td>5-6 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td></tr>
+            <tr><td>02. Finishes &amp; Sealers</td><td><span class="class-tag tag-pole">Natural oil &amp; lacquer coatings</span></td><td>Pritha R.</td><td>Non-slip matte/satin</td><td>3 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Stage 5 -->
+    <div id="fri" class="tab-content">
+      <div class="table-responsive">
+        <table class="schedule-table">
+          <thead><tr><th>Step / Phase</th><th>Deliverable / Activity</th><th>Lead Coordinator</th><th>Required Target Spec</th><th>Est. Duration</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>01. Pre-Assembly Check</td><td><span class="class-tag tag-pole">In-studio trial assembly</span></td><td>Riya M.</td><td>Tolerances < 1mm</td><td>1-2 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td></tr>
+            <tr><td>02. Packing &amp; Dispatch</td><td><span class="class-tag tag-silks">Padded modular crate transport</span></td><td>Logistics Lead</td><td>Heavy Transit Protection</td><td>2-3 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Stage 6 -->
+    <div id="sat" class="tab-content">
+      <div class="table-responsive">
+        <table class="schedule-table">
+          <thead><tr><th>Step / Phase</th><th>Deliverable / Activity</th><th>Lead Coordinator</th><th>Required Target Spec</th><th>Est. Duration</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>01. Stringer Installation</td><td><span class="class-tag tag-pole">Concrete anchoring of steel core</span></td><td>Install Crew</td><td>High-Strength Anchors</td><td>1-2 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td></tr>
+            <tr><td>02. Tread Alignment</td><td><span class="class-tag tag-silks">Tread &amp; glass balustrade fitment</span></td><td>Lead Joiner</td><td>Laser Level Alignment</td><td>1-2 Days</td><td><a href="contact.html" class="btn btn-primary btn-sm">Book</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 4: DESIGNERS & MAKERS ══ -->
+<section class="section" aria-label="Instructors">
+  <div class="container">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">Meet the Team</span>
+      <h2 class="section-title">Our Staircase Specialists</h2>
+      <p class="section-desc">We combine engineering design expertise with master woodworking and metalworking disciplines to deliver custom staircases.</p>
+    </div>
+    <div class="team-grid">
+      <!-- Team 1 -->
+      <div class="team-card animate-on-scroll delay-1">
+        <div class="team-avatar">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" alt="Kavya Sundaram" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <h3 class="team-name">Kavya Sundaram</h3>
+        <div class="team-role">Founder &amp; Chief Design Officer</div>
+        <p class="team-desc">15+ years of structural wood and metalwork. Expert in layouts and code approvals.</p>
+      </div>
+      <!-- Team 2 -->
+      <div class="team-card animate-on-scroll delay-2">
+        <div class="team-avatar">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&q=80" alt="Riya Mehta" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <h3 class="team-name">Riya Mehta</h3>
+        <div class="team-role">Head of Glass &amp; Metalwork</div>
+        <p class="team-desc">Dedicated structural welder and glass joiner. Ensuring clean visual geometries.</p>
+      </div>
+      <!-- Team 3 -->
+      <div class="team-card animate-on-scroll delay-3">
+        <div class="team-avatar">
+          <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300&q=80" alt="Sneha Krishnan" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <h3 class="team-name">Sneha Krishnan</h3>
+        <div class="team-role">Senior CAD &amp; BIM Engineer</div>
+        <p class="team-desc">Specializes in Revit modeling and structural load calculations for architectural alignment.</p>
+      </div>
+      <!-- Team 4 -->
+      <div class="team-card animate-on-scroll delay-4">
+        <div class="team-avatar">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80" alt="Pritha Roy" loading="lazy" />
+          <div class="team-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <h3 class="team-name">Pritha Roy</h3>
+        <div class="team-role">Senior Timber Craftsman</div>
+        <p class="team-desc">Hand-detailing timber rails and floating wood stringers. Passionate joiner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 5: CONSULTATION PLANS ══ -->
+<section class="section membership-section" aria-label="Membership plans">
+  <div class="container">
+    <div class="text-center animate-on-scroll">
+      <span class="section-label">Consultation Plans</span>
+      <h2 class="section-title">Invest in Expert Design</h2>
+      <p class="section-desc">Choose a design package that fits your renovation schedule. All plans include 3D CAD modeling and code assessments.</p>
+    </div>
+    <div class="membership-grid">
+      <!-- Plan 1 -->
+      <div class="membership-card animate-on-scroll delay-1">
+        <div class="membership-icon"><i class="fas fa-pencil-ruler"></i></div>
+        <h3 class="membership-name">Concept Plan</h3>
+        <div class="membership-price">₹14,999</div>
+        <div class="membership-period">per project</div>
+        <ul class="membership-features">
+          <li><i class="fas fa-check"></i> 90-minute design review</li>
+          <li><i class="fas fa-check"></i> 3 layout concepts (CAD)</li>
+          <li><i class="fas fa-check"></i> Material consultation</li>
+          <li class="excluded"><i class="fas fa-times"></i> Load load reports</li>
+          <li class="excluded"><i class="fas fa-times"></i> BIM model delivery</li>
+          <li class="excluded"><i class="fas fa-times"></i> Engineer signed drawings</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Book Plan</a>
+      </div>
+      <!-- Plan 2 -->
+      <div class="membership-card popular animate-on-scroll delay-2">
+        <span class="popular-badge">Most Popular</span>
+        <div class="membership-icon"><i class="fas fa-calculator"></i></div>
+        <h3 class="membership-name">Architectural CAD</h3>
+        <div class="membership-price">₹49,999</div>
+        <div class="membership-period">per project</div>
+        <ul class="membership-features">
+          <li><i class="fas fa-check"></i> Full 3D BIM models</li>
+          <li><i class="fas fa-check"></i> Structural load reports</li>
+          <li><i class="fas fa-check"></i> Code compliance checks</li>
+          <li><i class="fas fa-check"></i> Detailed CAD layouts</li>
+          <li><i class="fas fa-check"></i> Material schedules</li>
+          <li class="excluded"><i class="fas fa-times"></i> Site measurement stamp</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;">Book Plan</a>
+      </div>
+      <!-- Plan 3 -->
+      <div class="membership-card animate-on-scroll delay-3">
+        <div class="membership-icon"><i class="fas fa-building"></i></div>
+        <h3 class="membership-name">Turnkey Build</h3>
+        <div class="membership-price">₹1,49,999</div>
+        <div class="membership-period">per project</div>
+        <ul class="membership-features">
+          <li><i class="fas fa-check"></i> Conceptual approvals</li>
+          <li><i class="fas fa-check"></i> Site measurement survey</li>
+          <li><i class="fas fa-check"></i> Structural sign-off stamps</li>
+          <li><i class="fas fa-check"></i> In-house fabrication</li>
+          <li><i class="fas fa-check"></i> Certified final installation</li>
+          <li><i class="fas fa-check"></i> Credited to final build cost</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Book Plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 6: FAQ ══ -->
+<section class="section" aria-label="FAQ and newsletter">
+  <div class="container">
+    <div style="grid-template-columns:1fr;gap:4rem;" class="faq-newsletter-grid">
+      <div>
+        <div class="animate-on-scroll text-center">
+          <span class="section-label">FAQ</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" style="margin-top:2rem;">
+          <div class="faq-item animate-on-scroll delay-1">
+            <div class="faq-question">What is structural compliance certification? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer"><p>Every staircase must sustain specific dead loads and live loads (measured in kN/m2) to pass building inspector reviews. We provide certified calculations proving compliance with local load regulations.</p></div>
+          </div>
+          <div class="faq-item animate-on-scroll delay-2">
+            <div class="faq-question">Can you match custom flooring wood grains? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer"><p>Yes! We source white oak, walnut, teak, and ash, and custom-tint our timber sealers to coordinate with your home's flooring or paneling grain profiles.</p></div>
+          </div>
+          <div class="faq-item animate-on-scroll delay-3">
+            <div class="faq-question">What structural tolerances do you maintain? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer"><p>Our steel stringers are CNC laser-cut and welded in-house under tight tolerances of less than 1 millimeter, ensuring an exact fit during on-site installation.</p></div>
+          </div>
+          <div class="faq-item animate-on-scroll delay-4">
+            <div class="faq-question">Do you offer complimentary design checks? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-answer"><p>Yes. Send us your architectural drawings, and our CAD team will review layout clearances, riser/run compliance, and structural integrity at no charge.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-banner" aria-label="Call to action">
+  <div class="container">
+    <span class="section-label" style="color:var(--accent);">Showroom Open</span>
+    <h2>Experience the Quality in Chennai</h2>
+    <p>Visit our material library and showroom in Anna Nagar. Feel wood grains, test glass thickness, and inspect stringer details.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-accent btn-lg"><i class="fas fa-calendar-alt"></i> Book Showroom Visit</a>
+      <a href="services.html" class="btn btn-ghost btn-lg"><i class="fas fa-images"></i> View Portfolios</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" aria-label="Site footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="../index.html" class="brand" style="text-decoration: none; margin-bottom: 1.5rem; display: inline-flex;">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px; color:#fff; display:block;">
+            <path d="M4 20h16" />
+            <path d="M4 20v-4h4v-4h4v-4h4v-4h4" />
+          </svg>
+        </div>
+        <span class="brand-name">Scala <span>Design</span></span>
+      </a>
+      <p class="footer-desc">Designing and engineering custom wood, steel, and glass staircases that serve as structural centerpieces in premium properties.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-link" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-heading">Design Studio</h4>
+      <ul class="footer-links">
+        <li><a href="../index.html" class="footer-link">Home</a></li>
+        <li><a href="about.html" class="footer-link">About Us</a></li>
+        <li><a href="services.html" class="footer-link">Our Services</a></li>
+        <li><a href="blog.html" class="footer-link">Insights &amp; Blog</a></li>
+        <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-heading">Portfolios</h4>
+      <ul class="footer-links">
+        <li><a href="services.html" class="footer-link">Custom Wood Stairs</a></li>
+        <li><a href="services.html" class="footer-link">Architectural Glass</a></li>
+        <li><a href="services.html" class="footer-link">Structural Steel</a></li>
+        <li><a href="services.html" class="footer-link">Floating Mono-Stringers</a></li>
+        <li><a href="services.html" class="footer-link">Helical &amp; Spiral Stairs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-heading">Contact Info</h4>
+      <ul class="footer-links">
+        <li><a href="tel:+919876543210" class="footer-link"><i class="fas fa-phone" style="width:16px;color:var(--accent)"></i> +91 98765 43210</a></li>
+        <li><a href="mailto:hello@scaladesign.in" class="footer-link"><i class="fas fa-envelope" style="width:16px;color:var(--accent)"></i> hello@scaladesign.in</a></li>
+        <li><a href="#" class="footer-link"><i class="fas fa-map-marker-alt" style="width:16px;color:var(--accent)"></i> Anna Nagar, Chennai</a></li>
+        <li><a href="#" class="footer-link"><i class="fas fa-clock" style="width:16px;color:var(--accent)"></i> Mon–Sat: 9AM–6PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Scala Design Studio. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">CAD Licensing</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<script src="../assets/js/main.js"></script>
+<script>
+  function showTab(day, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(day).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
