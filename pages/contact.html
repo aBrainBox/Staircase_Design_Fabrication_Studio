@@ -51,8 +51,10 @@
   <a href="blog.html" class="nav-link">Blog</a>
   <a href="contact.html" class="nav-link active">Contact</a>
   <div class="mobile-menu-actions">
-    <button class="btn btn-ghost" onclick="window.Scala.RTLManager.toggle()" style="font-weight: 550;">RTL</button>
-    <button class="btn btn-ghost" onclick="window.Scala.ThemeManager.toggle()"><i class="theme-toggle-icon fas fa-moon"></i></button>
+    <div class="mobile-menu-row">
+      <button class="btn btn-ghost" onclick="window.Scala.RTLManager.toggle()" style="font-weight: 550;">RTL</button>
+      <button class="btn btn-ghost" onclick="window.Scala.ThemeManager.toggle()"><i class="theme-toggle-icon fas fa-moon"></i></button>
+    </div>
     <a href="login.html" class="btn btn-primary">Enquire</a>
   </div>
 </div>
@@ -164,44 +166,13 @@
   </div>
 </section>
 
-<!-- ══ SECTION 2: FAQ ══ -->
-<section class="section bg-secondary-section" aria-label="FAQ">
-  <div class="container" style="max-width:800px;">
-    <div class="text-center animate-on-scroll">
-      <span class="section-label">Design &amp; Compliance</span>
-      <h2 class="section-title">Frequently Asked Questions</h2>
-      <p class="section-desc">Quick answers to architectural and structural staircase questions. Still not sure? Just drop us a message!</p>
-    </div>
-    <div style="margin-top:2rem;">
-      <div class="faq-item animate-on-scroll delay-1">
-        <div class="faq-question">Do you provide structural load certifications? <i class="fas fa-chevron-down"></i></div>
-        <div class="faq-answer"><p>Yes! Every staircase we build is accompanied by certified structural load calculations. If requested, we provide engineer-signed drawings to facilitate local building code approvals.</p></div>
-      </div>
-      <div class="faq-item animate-on-scroll delay-2">
-        <div class="faq-question">What is the typical lead time for a custom staircase? <i class="fas fa-chevron-down"></i></div>
-        <div class="faq-answer"><p>Lead times vary based on complexity and materials. On average, the design and engineering approval phase takes 2-3 weeks, fabrication takes 4-6 weeks, and site installation is completed in 2-5 days.</p></div>
-      </div>
-      <div class="faq-item animate-on-scroll delay-3">
-        <div class="faq-question">Do you collaborate directly with architects and general contractors? <i class="fas fa-chevron-down"></i></div>
-        <div class="faq-answer"><p>Absolutely. We routinely partner with design professionals. We provide 3D BIM models, CAD drawings, and collaborate closely during the early renovation phases to ensure seamless retrofits.</p></div>
-      </div>
-      <div class="faq-item animate-on-scroll delay-4">
-        <div class="faq-question">Can you install custom staircases in historic or finished homes? <i class="fas fa-chevron-down"></i></div>
-        <div class="faq-answer"><p>Yes! We specialize in structural retrofitting. We conduct detailed site measurement surveys and fabricate staircases in modular pieces, ensuring clean assembly on site with minimal structural disruption.</p></div>
-      </div>
-      <div class="faq-item animate-on-scroll delay-5">
-        <div class="faq-question">What wood and metal finishes do you offer? <i class="fas fa-chevron-down"></i></div>
-        <div class="faq-answer"><p>We offer premium hardwoods (white oak, walnut, ash, teak) with custom stained or natural oiled finishes. For metal, we support stainless steel, powder-coated structural steel, and custom brushed brass/bronze detailing.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- FOOTER -->
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="../index.html" class="brand" style="text-decoration: none; margin-bottom: 1.5rem; display: inline-flex;">
+      <a href="../index.html" class="brand" style="text-decoration: none; margin-bottom: 1.5rem; display: inline-flex; align-items: center;">
         <div class="brand-logo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px; color:#fff; display:block;">
             <path d="M4 20h16" />

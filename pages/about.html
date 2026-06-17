@@ -13,8 +13,8 @@
   <style>
     .mission-grid { display:grid; grid-template-columns:1fr; gap:3rem; align-items:center; }
     @media(min-width:1024px){ .mission-grid { grid-template-columns:1fr 1fr; } }
-    .mission-image { position:relative; border-radius:var(--radius-xl); overflow:hidden; }
-    .mission-image img { width:100%; height:420px; object-fit:cover; }
+    .mission-image { position:relative; border-radius:var(--radius-xl); overflow:hidden; border:1px solid var(--border); box-shadow:var(--shadow-md); }
+    .mission-image img { width:100%; height:auto; display:block; object-fit:contain; }
     .mission-image-badge {
       position:absolute; bottom:2rem; right:-1rem;
       background:linear-gradient(135deg,var(--primary),var(--primary-light));
@@ -112,8 +112,10 @@
   <a href="blog.html" class="nav-link">Blog</a>
   <a href="contact.html" class="nav-link">Contact</a>
   <div class="mobile-menu-actions">
-    <button class="btn btn-ghost" onclick="window.Scala.RTLManager.toggle()" style="font-weight: 550;">RTL</button>
-    <button class="btn btn-ghost" onclick="window.Scala.ThemeManager.toggle()"><i class="theme-toggle-icon fas fa-moon"></i></button>
+    <div class="mobile-menu-row">
+      <button class="btn btn-ghost" onclick="window.Scala.RTLManager.toggle()" style="font-weight: 550;">RTL</button>
+      <button class="btn btn-ghost" onclick="window.Scala.ThemeManager.toggle()"><i class="theme-toggle-icon fas fa-moon"></i></button>
+    </div>
     <a href="login.html" class="btn btn-primary">Enquire</a>
   </div>
 </div>
@@ -134,15 +136,10 @@
         <p style="margin-bottom:1.5rem;">Founded in 2012 by Kavya Sundaram, Scala Design Studio began as a vision to bring custom-tailored architectural staircases to premium homes and commercial builds. What started as a small fabrication shop has grown into a state-of-the-art 12,000 sq ft engineering and workshop facility, home to master metalworkers, wood carvers, and CAD structural designers.</p>
         <div class="about-actions" style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
           <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-alt"></i> Request Consultation</a>
-          <a href="services.html" class="btn btn-secondary"><i class="fas fa-images"></i> Explore Portfolios</a>
         </div>
       </div>
       <div class="mission-image animate-on-scroll delay-2">
-        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Timber craftsman handcrafting a stair banister" loading="lazy" />
-        <div class="mission-image-badge">
-          <span class="big">14+</span>
-          <small>Years of Excellence</small>
-        </div>
+        <img src="../assets/images/about-mission.jpg" alt="Scala Design Studio Founded in 2012 Infographic" loading="lazy" />
       </div>
     </div>
   </div>
@@ -186,10 +183,9 @@
       <!-- Value 1 -->
       <div class="value-card animate-on-scroll delay-1">
         <div class="value-card-img-wrapper">
-          <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ecc?w=600&q=80" alt="Precision Engineering" class="value-card-img" />
+          <img src="https://media.licdn.com/dms/image/v2/D4E12AQHVYXTc6tOTnw/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1709288777717?e=2147483647&v=beta&t=lObQDlCSUBFnDxQS1HAZ1RLvbJjjk58yxJjbvsrDmWs" alt="Precision Engineering" class="value-card-img" />
         </div>
         <div class="value-card-content">
-          <span class="value-icon">📐</span>
           <h3>Precision Engineering</h3>
           <p>Every riser and run is engineered down to the millimeter to meet loading specifications and design aesthetics.</p>
         </div>
@@ -197,10 +193,9 @@
       <!-- Value 2 -->
       <div class="value-card animate-on-scroll delay-2">
         <div class="value-card-img-wrapper">
-          <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=600&q=80" alt="Material Synergy" class="value-card-img" />
+          <img src="https://media.licdn.com/dms/image/v2/D4D22AQHbtgL76GRI1g/feedshare-shrink_800/feedshare-shrink_800/0/1691150198144?e=2147483647&v=beta&t=t7sSldZGXiNBxBwNxCK6qo_uLHtpJCiu5cgGk0fN84I" alt="Material Synergy" class="value-card-img" />
         </div>
         <div class="value-card-content">
-          <span class="value-icon">🪵</span>
           <h3>Material Synergy</h3>
           <p>We combine premium hardwoods, structural tempered glass, and custom metalwork into single, cohesive masterpieces.</p>
         </div>
@@ -208,10 +203,9 @@
       <!-- Value 3 -->
       <div class="value-card animate-on-scroll delay-3">
         <div class="value-card-img-wrapper">
-          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Certified Safety" class="value-card-img" />
+          <img src="https://chicagomti.com/wp-content/uploads/2024/08/CSD%C2%AE-Certified-Safety-Director.jpg" alt="Certified Safety" class="value-card-img" />
         </div>
         <div class="value-card-content">
-          <span class="value-icon">🛡️</span>
           <h3>Certified Safety</h3>
           <p>All installations undergo rigorous structural safety verification to comply with local load and building codes.</p>
         </div>
@@ -219,11 +213,10 @@
       <!-- Value 4 -->
       <div class="value-card animate-on-scroll delay-4">
         <div class="value-card-img-wrapper">
-          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Tailored Customization" class="value-card-img" />
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRqtcMahTCnKXb2F8oP87dQCAxec6n6U_zKsnWFcL_FLlsGavDd8O4KEI&s=10" alt="Tailored Customization" class="value-card-img" />
         </div>
         <div class="value-card-content">
-          <span class="value-icon">🏛️</span>
-          <h3>Tailored Customization</h3>
+          <h3>Tailored Customize</h3>
           <p>No two homes are alike. We design every project from scratch, tailoring layouts and materials to match your vision.</p>
         </div>
       </div>
@@ -311,7 +304,7 @@
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="../index.html" class="brand" style="text-decoration: none; margin-bottom: 1.5rem; display: inline-flex;">
+      <a href="../index.html" class="brand" style="text-decoration: none; margin-bottom: 1.5rem; display: inline-flex; align-items: center;">
         <div class="brand-logo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px; color:#fff; display:block;">
             <path d="M4 20h16" />
