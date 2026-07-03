@@ -210,6 +210,275 @@
       display: block;
       animation: fadeIn .4s ease;
     }
+
+    /* New Section: Fabrication Technology */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .tech-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: var(--transition-bounce);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .tech-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+    .tech-card-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(194, 99, 27, 0.25);
+    }
+    .tech-card h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+    .tech-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+    .tech-badge-container {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: auto;
+    }
+    .tech-badge {
+      background: var(--bg-secondary);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(194, 99, 27, 0.15);
+    }
+
+    /* New Section: Structural Engineering & Deflection Control */
+    .eng-section {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .eng-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .eng-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary); /* High-end engineering header bar accent */
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      transition: var(--transition-bounce);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+    .eng-card:hover {
+      border-color: var(--primary);
+      border-top-color: var(--primary-light);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-5px);
+    }
+    .eng-card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    .eng-card-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(194, 99, 27, 0.1);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .eng-card h3 {
+      font-size: 1.20rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .eng-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .eng-list li {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      line-height: 1.5;
+    }
+    .eng-list li i {
+      color: var(--primary);
+      margin-top: 4px;
+      font-size: 0.85rem;
+      flex-shrink: 0; /* Prevents layout distortion */
+    }
+
+    /* Media query to center the 3rd card in grids only on 768px-1024px screens */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .tech-grid, .eng-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tech-grid .tech-card:nth-child(3) {
+        grid-column: span 2;
+        justify-self: center;
+        width: calc(50% - 1.25rem); /* Matches exact width of 2nd card in 2.5rem gap grid */
+      }
+      .eng-grid .eng-card:nth-child(3) {
+        grid-column: span 2;
+        justify-self: center;
+        width: calc(50% - 1rem); /* Matches exact width of 2nd card in 2.0rem gap grid */
+      }
+    }
+
+    /* New Section: Retrofit Engineering & Site Logistics */
+    .logistics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      margin-top: 3.5rem;
+      align-items: center;
+    }
+    @media(min-width: 1024px) {
+      .logistics-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+    .logistics-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .logistics-step {
+      display: flex;
+      gap: 1.5rem;
+      position: relative;
+    }
+    .logistics-step::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 40px;
+      bottom: -30px;
+      width: 2px;
+      background: var(--border);
+    }
+    .logistics-step:last-child::before {
+      display: none;
+    }
+    .step-number {
+      width: 42px;
+      height: 42px;
+      background: var(--bg-secondary);
+      border: 2px solid var(--primary);
+      color: var(--primary-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1rem;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .logistics-step.active .step-number {
+      background: var(--primary);
+      color: #fff;
+    }
+    .step-info h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .step-info p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .logistics-visual {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .visual-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .visual-stat-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(194, 99, 27, 0.1);
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .visual-stat-info .stat-val {
+      font-size: 1.25rem;
+      font-weight: 550;
+      color: var(--text-primary);
+      display: block;
+      line-height: 1.2;
+    }
+    .visual-stat-info .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
   </style>
 </head>
 
@@ -355,6 +624,55 @@
             <h3>Custom Steel</h3>
             <p>Floating steel mono-stringers, sweep helical geometries, and powder-coated steel risers built for
               architectural compliance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ NEW SECTION: FABRICATION TECHNOLOGY ══ -->
+  <section class="section" aria-label="Fabrication Technology">
+    <div class="container">
+      <div class="text-center animate-on-scroll">
+        <span class="section-label">Production Standards</span>
+        <h2 class="section-title">Our Studio Technology &amp; Precision Machinery</h2>
+        <p class="section-desc">We leverage industrial-grade automated equipment to deliver exact tolerances and structural excellence on every component.</p>
+      </div>
+      <div class="tech-grid">
+        <!-- CNC Wood Milling -->
+        <div class="tech-card animate-on-scroll delay-1">
+          <div class="tech-card-icon">
+            <i class="fas fa-microchip"></i>
+          </div>
+          <h3>5-Axis CNC Wood Milling</h3>
+          <p>Our custom timber rails, helical stringers, and structural wooden joints are cut from solid blocks of white oak and walnut under automated, 5-axis computer controls for seamless fits.</p>
+          <div class="tech-badge-container">
+            <span class="tech-badge">Tolerances &lt; 0.5mm</span>
+            <span class="tech-badge">Complex Helicals</span>
+          </div>
+        </div>
+        <!-- Laser Metal Cutting -->
+        <div class="tech-card animate-on-scroll delay-2">
+          <div class="tech-card-icon">
+            <i class="fas fa-industry"></i>
+          </div>
+          <h3>Laser Profiling &amp; Interlocking Joints</h3>
+          <p>We utilize precision high-power fiber laser cutters to slice carbon and stainless steel plate. Every component incorporates interlocking tabs to eliminate installation welding deviations.</p>
+          <div class="tech-badge-container">
+            <span class="tech-badge">CNC Laser Plate</span>
+            <span class="tech-badge">Tab-and-Slot Alignment</span>
+          </div>
+        </div>
+        <!-- Glass Autoclave Lamination -->
+        <div class="tech-card animate-on-scroll delay-3">
+          <div class="tech-card-icon">
+            <i class="fas fa-layer-group"></i>
+          </div>
+          <h3>Vacuum Autoclave Lamination</h3>
+          <p>Our heavy-duty glass steps and balustrades are laminated in-house using PVB (Polyvinyl Butyral) interlayers. They undergo heat pressure treatment to resist impact and extreme vertical loads.</p>
+          <div class="tech-badge-container">
+            <span class="tech-badge">Fail-Safe Lamination</span>
+            <span class="tech-badge">Deflection-Free Treads</span>
           </div>
         </div>
       </div>
@@ -599,6 +917,55 @@
     </div>
   </section>
 
+  <!-- ══ NEW SECTION: STRUCTURAL ENGINEERING STANDARDS ══ -->
+  <section class="section eng-section" aria-label="Engineering Standards">
+    <div class="container">
+      <div class="text-center animate-on-scroll">
+        <span class="section-label">Engineering Rigor</span>
+        <h2 class="section-title">Structural Codes &amp; Deflection Standards</h2>
+        <p class="section-desc">We design beyond cosmetics. Every staircase undergoes intensive load simulation and vibration controls to ensure generational stability.</p>
+      </div>
+      <div class="eng-grid">
+        <!-- Finite Element Analysis -->
+        <div class="eng-card animate-on-scroll delay-1">
+          <div class="eng-card-header">
+            <i class="fas fa-calculator eng-card-icon"></i>
+            <h3>Finite Element Analysis (FEA)</h3>
+          </div>
+          <ul class="eng-list">
+            <li><i class="fas fa-check"></i> <span><strong>Stress &amp; Strain Modeling:</strong> We test load limits digitally before steel is cut to predict points of material fatigue.</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>Deflection Control:</strong> Cantilevered treads are optimized to limit deflection to &lt; L/360 span under point loads.</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>Dynamic Simulation:</strong> Live load assessments simulating continuous foot traffic.</span></li>
+          </ul>
+        </div>
+        <!-- Vibration & Resonance Control -->
+        <div class="eng-card animate-on-scroll delay-2">
+          <div class="eng-card-header">
+            <i class="fas fa-wave-square eng-card-icon"></i>
+            <h3>Resonance &amp; Vibration Dampening</h3>
+          </div>
+          <ul class="eng-list">
+            <li><i class="fas fa-check"></i> <span><strong>Frequency Tuning:</strong> Helical and floating stairs are engineered to maintain a natural frequency above 5 Hz, preventing bouncy treads.</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>Structural Dampeners:</strong> Elastomeric isolation pads are hidden in anchor plates to absorb footstep vibrations.</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>Silent Joint Details:</strong> Precision interfaces prevent metal-on-metal or wood-on-metal squeaks.</span></li>
+          </ul>
+        </div>
+        <!-- Safety & Compliance Codes -->
+        <div class="eng-card animate-on-scroll delay-3">
+          <div class="eng-card-header">
+            <i class="fas fa-shield-alt eng-card-icon"></i>
+            <h3>Global Compliance &amp; Codes</h3>
+          </div>
+          <ul class="eng-list">
+            <li><i class="fas fa-check"></i> <span><strong>NBC / IRC Compliance:</strong> We build risers and runs strictly matching building codes (Max 190mm riser, Min 250mm tread).</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>Balustrade Load:</strong> Guards and handrails are engineered to withstand code-required horizontal loads of 0.74 kN/m.</span></li>
+            <li><i class="fas fa-check"></i> <span><strong>100mm Sphere Rule:</strong> No openings in the balustrade permit a 100mm sphere to pass, safeguarding children.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ══ SECTION 4: DESIGNERS & MAKERS ══ -->
   <section class="section" aria-label="Instructors">
     <div class="container">
@@ -666,6 +1033,73 @@
           <h3 class="team-name">Pritha Roy</h3>
           <div class="team-role">Senior Timber Craftsman</div>
           <p class="team-desc">Hand-detailing timber rails and floating wood stringers. Passionate joiner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ NEW SECTION: RETROFIT ENGINEERING & SITE LOGISTICS ══ -->
+  <section class="section" aria-label="Retrofit &amp; Site Logistics">
+    <div class="container">
+      <div class="text-center animate-on-scroll">
+        <span class="section-label">Seamless Execution</span>
+        <h2 class="section-title">Site Logistics &amp; Turnkey Retrofitting</h2>
+        <p class="section-desc">We build to fit. Our installation methodology ensures premium custom staircases integrate cleanly into finished spaces with zero damage.</p>
+      </div>
+      <div class="logistics-grid">
+        <!-- Steps of Logistics -->
+        <div class="logistics-steps">
+          <div class="logistics-step active animate-on-scroll delay-1">
+            <div class="step-number">01</div>
+            <div class="step-info">
+              <h3>3D LiDAR Site Scanning</h3>
+              <p>We deploy high-resolution laser scanners to build a complete 3D digital duplicate of your entry space, mapping wall angles and floor level deviations down to 0.5mm before fabrication starts.</p>
+            </div>
+          </div>
+          <div class="logistics-step animate-on-scroll delay-2">
+            <div class="step-number">02</div>
+            <div class="step-info">
+              <h3>Modular Prefab Assembly</h3>
+              <p>Stair frames are built as heavy-duty interlocking modules in our shop. Each piece is sized to pass through standard residential door openings, eliminating the need to take down walls.</p>
+            </div>
+          </div>
+          <div class="logistics-step animate-on-scroll delay-3">
+            <div class="step-number">03</div>
+            <div class="step-info">
+              <h3>Structural Floor Anchoring</h3>
+              <p>We diamond-core drill concrete slabs and anchor high-strength steel baseplates directly to your load-bearing structure, distributing loads evenly without cracking flooring materials.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Visual Stats / Proof Cards -->
+        <div class="logistics-visual animate-on-scroll delay-2">
+          <div class="visual-stat-card">
+            <div class="visual-stat-icon">
+              <i class="fas fa-truck-loading"></i>
+            </div>
+            <div class="visual-stat-info">
+              <span class="stat-val">100% Damage-Free</span>
+              <span class="stat-lbl">Protective site cladding during installation</span>
+            </div>
+          </div>
+          <div class="visual-stat-card">
+            <div class="visual-stat-icon">
+              <i class="fas fa-history"></i>
+            </div>
+            <div class="visual-stat-info">
+              <span class="stat-val">48-Hour Site Fitment</span>
+              <span class="stat-lbl">Average on-site frame assembly timeline</span>
+            </div>
+          </div>
+          <div class="visual-stat-card">
+            <div class="visual-stat-icon">
+              <i class="fas fa-drafting-compass"></i>
+            </div>
+            <div class="visual-stat-info">
+              <span class="stat-val">Pre-Fit Verification</span>
+              <span class="stat-lbl">In-studio trial assembly before shipping</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

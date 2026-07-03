@@ -3,21 +3,23 @@
    ============================================================ */
 
 [data-theme="dark"] {
-  --bg-primary: #121212;        /* Pure dark charcoal */
-  --bg-secondary: #1a1a1a;
-  --bg-card: #1e1e1e;
-  --card-overlay: rgba(30, 30, 30, 0.95);
-  --text-primary: #f5f5f5;      /* Off-white */
-  --text-secondary: #b0b0b0;    /* Muted slate */
-  --text-light: #707070;
-  --border: #2d2d2d;
-  --primary: #ae9e7c;           /* Light bronze in dark mode for contrast */
-  --primary-light: #c5b595;
-  --primary-dark: #8e7d5a;
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.7);
-  --shadow-xl: 0 30px 80px rgba(0, 0, 0, 0.8);
+  --bg-primary: #17110c;        /* Warm espresso dark base */
+  --bg-secondary: #241a13;      /* Warm clay dark secondary */
+  --bg-card: #2c2119;           /* Slightly lighter warm card background */
+  --card-overlay: rgba(44, 33, 25, 0.95);
+  --text-primary: #fbf9f6;      /* Soft alabaster white */
+  --text-secondary: #d4c5b6;    /* Sand text */
+  --text-light: #9a8877;
+  --border: #3d2d23;            /* Dark warm border */
+  --primary: #e0833a;           /* Polished copper in dark mode for contrast */
+  --primary-light: #f5ad76;
+  --primary-dark: #c2631b;
+  --accent: #f5a623;
+  --accent-2: #e0833a;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.8);
+  --shadow-xl: 0 30px 80px rgba(0, 0, 0, 0.9);
 }
 
 [data-theme="dark"] .header.scrolled {
@@ -65,7 +67,7 @@
   background: #1e1e1e;
   border-color: #2d2d2d;
 }
-[data-theme="dark"] .schedule-table tr:hover td { background: rgba(174, 158, 124, 0.08); }
+[data-theme="dark"] .schedule-table tr:hover td { background: rgba(245, 166, 35, 0.08); }
 
 [data-theme="dark"] .toast {
   background: #1e1e1e;
@@ -86,7 +88,7 @@
 [data-theme="dark"] .auth-form-side { background: #121212; }
 
 [data-theme="dark"] .membership-section {
-  background: linear-gradient(135deg, #1a1a1a 0%, rgba(142, 125, 90, 0.05) 100%);
+  background: linear-gradient(135deg, #241a13 0%, rgba(224, 131, 58, 0.05) 100%);
 }
 
 [data-theme="dark"] section:not(.hero):not(.cta-banner):not(.page-header):not(.apparatus-section) {
